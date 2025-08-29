@@ -1,28 +1,52 @@
 <!DOCTYPE html>
-<html Lang="en">
-    <head> 
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
-        <script src="hello.js"></script>
-    </head>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="asds.css">
+</head>
 <body>
-    <h1>Hello World</h1>    
+    <h1>Hello World</h1>
 
-    <input type="text" id="textbox" placeholder="Type something" 
-    oninput="updateDisplay()">
-    <h1 id="displayText">Your text will appear here</h1>
+    <h4>Username</h4>
+    <input type="text" id="textbox" placeholder="Enter your Username" 
+           oninput="updateDisplay()"> 
+
+    <h4>Password</h4>
+    <input type="password" id="password" placeholder="Enter your Password">
+
+    <h5>
+        This area helps you display your username in a large size to help you see it clearly
+        <details style="display:inline;">
+            <summary style="display:inline; cursor:pointer;">.....</summary>
+            <span style="display:inline;"> na may mahal na siyang iba</span>
+        </details>
+    </h5>
+
+    <h1 id="displayText"></h1>
+
+    <button onclick="login()">Login</button>
 
     <script>
-
-        function updateDisplay(){
+        function updateDisplay() {
             var textbox = document.getElementById("textbox");
             var displayText = document.getElementById("displayText");
-
             displayText.textContent = textbox.value;
-        
+            console.log(textbox.value + " " + Date());
         }
 
-        </script>
-        </body>
+        function login() {
+            var username = document.getElementById("textbox").value;
+            var password = document.getElementById("password").value;
+
+            if(username === "admin" && password === "1234") {
+                alert("Login Successful!");
+                window.location.href = "home.html"; // redirect to home page
+            } else {
+                alert("Invalid Username or Password");
+            }
+        }
+    </script>
+</body>
 </html>
